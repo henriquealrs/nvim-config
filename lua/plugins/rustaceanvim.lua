@@ -12,9 +12,30 @@ return {
             caps = blink.get_lsp_capabilities(caps)
         end
         caps.offsetEncoding = { "utf-16" }
+        -- Run rust-analyzer in its own memory-capped cgroup so a runaway index of a
+        -- big workspace gets OOM-killed alone instead of freezing the whole machine.
+        local ra = vim.fn.stdpath("data") .. "/mason/bin/rust-analyzer"
+        if vim.fn.executable(ra) ~= 1 then
+            ra = "rust-analyzer"
+        end
+        local cmd = { ra }
+        if vim.fn.executable("systemd-run") == 1 then
+            cmd = {
+                "systemd-run", "--user", "--scope", "--quiet",
+                "-p", "MemoryMax=6G", "-p", "MemorySwapMax=1G",
+                ra,
+            }
+        end
         vim.g.rustaceanvim = {
             server = {
+                cmd = cmd,
                 capabilities = caps,
+                default_settings = {
+                    ["rust-analyzer"] = {
+                        cachePriming = { numThreads = 4 },
+                        numThreads = 4,
+                    },
+                },
             },
         }
     end,

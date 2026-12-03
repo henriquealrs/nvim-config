@@ -15,7 +15,7 @@ capabilities.offsetEncoding = { "utf-16" }
 -- rust_analyzer: install the binary via Mason, but do not auto-enable (rustaceanvim
 -- is the only client that should attach — Mason would otherwise :h vim.lsp.enable it).
 require('mason-lspconfig').setup({
-  ensure_installed = { 'lua_ls', 'clangd', 'pyright', 'rust_analyzer' },
+  ensure_installed = { 'lua_ls', 'clangd', 'pyright', 'rust_analyzer', 'ts_ls' },
   automatic_enable = {
     exclude = { 'rust_analyzer' },
   },
@@ -53,6 +53,8 @@ vim.lsp.config('gleam', { capabilities = capabilities })
 
 vim.lsp.config('pyright', {capabilities = capabilities})
 
+vim.lsp.config('ts_ls', { capabilities = capabilities })
+
 
 
 -- Auto-attach keymaps etc.
@@ -80,7 +82,7 @@ vim.api.nvim_create_autocmd('LspAttach', {
 -- Finally, enable by server-name; this activates them for their filetypes
 -- vim.lsp.enable({ 'lua_ls', 'clangd', 'gleam', 'pyright' })
 
-vim.lsp.enable({ 'lua_ls', 'clangd', 'gleam', 'pyright' })
+vim.lsp.enable({ 'lua_ls', 'clangd', 'gleam', 'pyright', 'ts_ls' })
 
 local luasnip_loader_ok, luasnip_loader = pcall(require, 'luasnip.loaders.from_vscode')
 if luasnip_loader_ok then

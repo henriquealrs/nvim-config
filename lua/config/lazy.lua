@@ -176,6 +176,8 @@ require("lazy").setup({
                         "markdown_inline",
                         "query",
                         "rust",
+                        "tsx",
+                        "typescript",
                         "vim",
                         "vimdoc",
                     },
